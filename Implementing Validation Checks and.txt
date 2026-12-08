@@ -1,0 +1,129 @@
+Implementing Validation Checks and Regression Testing
+
+Implementation
+1.	Create a TestNG test class to validate a www.google.com. Validate the page title using Assertions.
+Code	TestingAssertion_46.java
+package Demo_46;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
+
+public class TestingAssertion_46 {
+	
+	@Test
+	public void verifyTitle() {
+		System.out.println("Roll No : 46\nName : Raj Bole.");
+		//create path gecko driver
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		
+		//create intsnce of firedox
+		WebDriver driver = new FirefoxDriver();
+		
+		//oprn Webpage
+		driver.get("https://www.google.com/");
+		
+		//configure expepcted title
+		String expexctedTitlle = "Google";
+		
+		//get actul title
+		String actualTitle = driver.getTitle();
+		
+		SoftAssert softAssert = new SoftAssert();
+		
+		System.out.println("The Actual Title is = "+ actualTitle);
+		System.out.println( "Expected Title is = "+ expexctedTitlle);
+		
+		softAssert.assertEquals(actualTitle, expexctedTitlle , "this is not as expectred");
+		
+		Assert.assertEquals(actualTitle, expexctedTitlle , "this is not as expectred");
+		
+		driver.quit();
+	}
+
+}
+
+TestNG_Assertion_46.xml
+<suite name = "Assertion Test Suite" verbose="1">
+<test name="Assert Title test">
+<classes>
+<class name="Demo_46.TestingAssertion_46"></class>
+</classes>
+</test>
+</suite>
+
+Output	 
+ 
+
+2.	You have an existing suite of tests for an New Tour application (https://demo.guru99.com/test/newtours/). After a recent update, you need to implement regression tests to ensure that the login process continues to work as expected.
+Code	RegressionTesting_46.java
+package Demo_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.Assert;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Test;
+
+public class RegressionTesting_46 {
+	WebDriver driver;
+	
+	@BeforeSuite
+	public void f() {
+		//set property of gecko driver
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		
+		//create instance of browaer driver
+		driver = new FirefoxDriver();
+		
+		driver.manage().window().maximize();
+		
+		driver.get("https://demo.guru99.com/test/newtours/");
+	}
+	
+	@Test(priority = 1,groups = {"regression"})
+	public void verifyPageTitle() {
+		String pageTitle = driver.getTitle();
+		System.out.println("Actual Page Title: " + pageTitle);
+		Assert.assertEquals(pageTitle, "Welcome: Mercury Tours","Page title dose not match!" );
+	}
+	
+	@Test(priority = 2,groups = {"regression"})
+	public void verifyLogin() {
+		WebElement username = driver.findElement(By.name("userName"));
+		username.sendKeys("mercury");
+		  
+		//locate password textbox
+		WebElement password = driver.findElement(By.name("password"));
+		password.sendKeys("mercury");
+		  
+		//locate submit btn
+		WebElement submitBtn = driver.findElement(By.name("submit"));
+		submitBtn.submit();
+		
+	}
+	
+	@AfterSuite
+	public void tearDown() {
+		if (driver !=null) {
+			driver.quit();
+		}
+	}
+	
+}
+
+
+TestNG_RegressioinTest_46.xml
+<suite name="Regression Test Suite" verbose="1">
+    <test name="Regression Testing">
+        <classes>
+            <class name="Demo_46.RegressionTesting_46"/>
+        </classes>
+    </test>
+</suite>
+

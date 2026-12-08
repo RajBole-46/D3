@@ -1,0 +1,280 @@
+Implement the Find Element / Elements Command Thorough Different Locators 
+
+Exercises 
+1 Using FindElements() method, locate all elements with tagname “input” on the given 
+website http://demo.guru99.com/test/facebook.html 
+Code package Practical_2; 
+ 
+import java.util.List; 
+ 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+ 
+public class LocateByTagName_46 { 
+ 
+ public static void main(String[] args) { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+ 
+ System.setProperty("webdriver.gecko.driver","D:\\Selenium_setup\\geckodriver.ex
+e"); 
+ // Create a webdriver instance 
+ WebDriver driver = new FirefoxDriver(); 
+ // Navigate to the target page 
+ driver.get("https://demo.guru99.com/test/facebook.html"); 
+             // Locate all elements with tagname "input" 
+             List<WebElement> inputElements = driver.findElements(By.tagName("input")); 
+             // Print the number of input elements 
+             System.out.println("Number of [input] elements: " + inputElements.size()); 
+             // Print attributes of each input element 
+             int index = 0; 
+            for (int i = 0; i < inputElements.size(); i++) { 
+              WebElement element = inputElements.get(i); 
+              String name = element.getAttribute("name"); 
+              System.out.println("Input field " + i +   ", name: " + name); 
+           } 
+              driver.quit(); 
+      } 
+ 
+} 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  6 
+ 
+Outpu
+t 
+ 
+ 
+2 Using FindElement() method, locate all elements with classname “inputtext” on the given 
+website http://demo.guru99.com/test/facebook.html 
+Code package Selenium_Script_46; 
+ 
+import java.util.List; 
+ 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class LocateByTag { 
+ 
+ public static void main(String[] args) { 
+  // TODO Auto-generated method stub 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  7 
+ 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+  driver.get("https://demo.guru99.com/test/facebook.html"); 
+   
+  List<WebElement>inputbox = 
+driver.findElements(By.tagName("input")); 
+   
+  System.out.println("No of InputTag "+ inputbox.size()); 
+   
+  for(int i=0;i<inputbox.size();i++) { 
+   System.out.println(inputbox.get(i).getAttribute("name"));  
+  } 
+  inputbox.get(1).sendKeys("a250032@famt.ac.in"); 
+  inputbox.get(2).sendKeys("Raj@Bole#1"); 
+ } 
+ 
+} 
+Outpu
+t 
+ 
+ 
+ 
+3 Write a selenium script to use css  locators to find elements uniquely on the following 
+wepage  https://demoqa.com/automation-practice-form. 
+Code package Practical_2; 
+ 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class LocateByCssSelector_46 { 
+ 
+ public static void main(String[] args) { 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  8 
+ 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+ 
+  //create web driver instance  
+  WebDriver driver = new FirefoxDriver(); 
+ 
+  //Navigate to the web page 
+  driver.get("https://demoqa.com/automation-practice-form"); 
+ 
+  //locate first name 
+  WebElement 
+fname=driver.findElement(By.cssSelector("input[id='firstName']")); 
+  //type in the input box 
+  fname.sendKeys("Raj"); 
+ 
+  //Locate Last name  
+  WebElement 
+lname=driver.findElement(By.cssSelector("input#lastName")); 
+  lname.sendKeys("Bole"); 
+ 
+  //Locate email  
+  WebElement 
+email=driver.findElement(By.cssSelector("input[placeholder='name@example.com']")
+); 
+  email.sendKeys("a250032@famt.ac.in"); 
+ 
+  //mobile number textbox 
+  WebElement 
+mobile=driver.findElement(By.cssSelector("input[id='userNumber'][placeholder='Mo
+bile Number']")); 
+  mobile.sendKeys("9152366472"); 
+ 
+  //locate current address 
+  WebElement 
+current_Address=driver.findElement(By.cssSelector("textarea[class='form
+control']")); 
+  WebElement 
+current_Address1=driver.findElement(By.cssSelector("textarea.form-control")); 
+  current_Address1.sendKeys("At.Ambed 
+khurd,Post.sangameshwar,Tal.Sanmeswar,Dist.ratnagiri"); 
+ } 
+} 
+ 
+ 
+Outpu
+t 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  9 
+ 
+ 
+ 
+4 Write a selenium script to find elements on http://demo.guru99.com/test/newtours/ using 
+id, name, linktext, partial link locators. 
+Code package Practical_2; 
+ 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class DemoLocators_46 { 
+ public static void main(String[] args) throws InterruptedException { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  10 
+ 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+  driver.get("https://demo.guru99.com/test/newtours/"); 
+ 
+  //Locate element by name (username textbox) 
+        WebElement username = driver.findElement(By.name("userName")); 
+        username.sendKeys("testuser"); 
+ 
+        //Locate element by name (password textbox)  
+        WebElement password = driver.findElement(By.name("password")); 
+        password.sendKeys("testpass"); 
+        Thread.sleep(3000); 
+ 
+        //Locate element by name (login button) 
+        WebElement loginBtn = driver.findElement(By.name("submit")); 
+        loginBtn.click(); 
+ 
+        // 4. Locate element by partialLinkText 
+        WebElement flightsLink = 
+driver.findElement(By.partialLinkText("Fligh")); 
+        flightsLink.click();  
+        Thread.sleep(4000); 
+ 
+        // Go back to home 
+        driver.navigate().back(); 
+ 
+        // 5. Locate element by linkText (REGISTER link on homepage) 
+        WebElement registerLink = driver.findElement(By.linkText("REGISTER")); 
+        registerLink.click(); 
+        WebElement email=driver.findElement(By.id("email")); 
+        email.sendKeys("a250032@famt.ac.in"); 
+ } 
+} 
+ 
+Outpu
+t 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  11 
+ 
+ 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  12 
+ 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  13 
+ 
+ 
+ 
+5 Write a script to locate elements on https://demo.guru99.com/test/selenium-xpath.html 
+using xpath. 
+Code package Selenium_Script_46; 
+ 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class LocalteByXPath_46 { 
+ 
+ public static void main(String[] args) { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+   
+  WebDriver driver = new FirefoxDriver(); 
+   
+  //Navigate to the web page 
+  driver.get("https://demo.guru99.com/test/selenium-xpath.html"); 
+   
+  WebElement testing = 
+driver.findElement(By.xpath("/html/body/div[2]/div[1]/div/h4[1]/b")); 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  14 
+ 
+   
+  System.out.println(testing.getText()); 
+   
+  WebElement testing2 = 
+driver.findElement(By.xpath("/html/body/div[2]/div[1]/div/h4[2]/b")); 
+   
+  System.out.println(testing2.getText()); 
+   
+ } 
+ 
+}

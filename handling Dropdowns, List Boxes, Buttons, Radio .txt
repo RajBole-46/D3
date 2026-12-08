@@ -1,0 +1,226 @@
+Demonstrate handling Dropdowns, List Boxes, Buttons, Radio Buttons, and Text Boxes with Selenium 
+
+Exercises
+1.	Write a selenium script for following scenario on http://only-testing-blog.blogspot.com/2013/09/test.html
+a.	Check whether firstname and lastname textboxes are enabled or not. Enter data only if they are enabled.
+b.	Delete the data entered in first name textbox and enter another name.
+c.	Select “I have a bike” and “I have a car” checkboxes
+d.	Select gender 
+e.	Is car drop down list multi-select. Display message accordingly. And select “Opel” Car Model.
+f.	Is countries list multi select. Display message accordingly. Select two or three countries and display all selected options.
+Code	package Practical6_46;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class Que1_46 {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		
+		//open the website
+		driver.get("http://only-testing-blog.blogspot.com/2013/09/test.html");
+		
+		// Check whether firstname and lastname are enabled or not
+        WebElement firstname = driver.findElement(By.name("fname"));
+        WebElement lastname = driver.findElement(By.name("lname"));
+
+        if (firstname.isEnabled()) {
+            firstname.sendKeys("Sachin");
+            System.out.println("First name textbox is enabled, entered Sachin");
+        } else {
+            System.out.println("First name textbox is not enabled");
+        }
+
+        if (lastname.isEnabled()) {
+            lastname.sendKeys("Bole");
+            System.out.println("Last name textbox is enabled, entered Bole");
+        } else {
+            System.out.println("Last name textbox is not enabled");
+        }
+        Thread.sleep(3000);
+
+        // Delete the data entered in first name textbox and enter another name
+        firstname.clear();
+        firstname.sendKeys("Raj");
+        System.out.println("Cleared first name and entered Raj");
+        Thread.sleep(3000);
+
+        // Select “I have a bike” and “I have a car” checkboxes
+        WebElement bike = driver.findElement(By.cssSelector("input[value='Bike']"));
+        WebElement car = driver.findElement(By.cssSelector("input[value='Car']"));
+
+        if (!bike.isSelected()) {
+            bike.click();
+        }
+        if (!car.isSelected()) {
+            car.click();
+        }
+        System.out.println("Selected Bike and Car Checkboxes");
+        Thread.sleep(3000);
+
+        // Select gender (Male)
+        WebElement male_rdb = driver.findElement(By.cssSelector("input[value='male']"));
+        male_rdb.click();
+
+        if (male_rdb.isSelected()) {
+            System.out.println("Male Radio Button Is Selected");
+        }
+        Thread.sleep(3000);
+
+        // Handle Car dropdown list
+        Select car_type = new Select(driver.findElement(By.tagName("select")));
+
+        if (car_type.isMultiple()) {
+            System.out.println("Car Dropdown Is Multi-Select");
+        } else {
+            System.out.println("Car Dropdown Is NOT multi-Select");
+        }
+
+        // Select Opel from dropdown
+        car_type.selectByVisibleText("Opel");
+        System.out.println("Selected Opel From Car Dropdown");
+        Thread.sleep(3000);
+
+        // Handle Country list
+        Select country_list = new Select(driver.findElement(By.name("FromLB")));
+
+        if (country_list.isMultiple()) {
+            System.out.println("Countries List Is Multi-Select");
+
+            // Select multiple countries
+            country_list.selectByVisibleText("India");
+            country_list.selectByVisibleText("USA");
+            country_list.selectByVisibleText("Spain");
+        } else {
+            System.out.println("Countries List Is NOT Multi-Select");
+        }
+        Thread.sleep(3000);
+	}
+
+}
+
+Output	 
+ 
+ 
+
+2.	Write a selenium script to handle radio and checkboxes on following webpage http://demo.guru99.com/test/radio.html. Print the status of radio buttons i.e whether the radio button is selected or not. 
+Code	package Practical6_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+public class Que2_46 {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		
+		// Navigate to the page
+        driver.get("http://demo.guru99.com/test/radio.html");
+
+        //  Radio Buttons 
+        WebElement radioBtn1 = driver.findElement(By.id("vfb-7-1"));
+        WebElement radioBtn2 = driver.findElement(By.id("vfb-7-2"));
+        WebElement radioBtn3 = driver.findElement(By.id("vfb-7-3"));
+
+        // Select Radio button 1
+        radioBtn1.click();
+        Thread.sleep(3000);
+
+        // Print status of all radio buttons
+        System.out.println("Radio Button 1 selected? " + radioBtn1.isSelected());
+        System.out.println("Radio Button 2 selected? " + radioBtn2.isSelected());
+        System.out.println("Radio Button 3 selected? " + radioBtn3.isSelected());
+
+        Thread.sleep(3000);
+
+        //  Checkboxes
+        WebElement checkbox1 = driver.findElement(By.id("vfb-6-0"));
+        WebElement checkbox2 = driver.findElement(By.id("vfb-6-1"));
+        WebElement checkbox3 = driver.findElement(By.id("vfb-6-2"));
+
+        // Select Checkbox 1 and 3
+        checkbox1.click();
+        checkbox3.click();
+        Thread.sleep(2000);
+
+        // Print status of all checkboxes
+        System.out.println("Checkbox 1 selected? " + checkbox1.isSelected());
+        System.out.println("Checkbox 2 selected? " + checkbox2.isSelected());
+        System.out.println("Checkbox 3 selected? " + checkbox3.isSelected());
+
+        Thread.sleep(3000);
+
+	}
+
+}
+
+Output	 
+ 
+ 
+
+3.	Write a selenium script to Browse to https://in.ebay.com/ website. Enter a product in the search box on the homepage (say Apple Watches). From categories dropdown, select category of your product (say Electronics). Click the Search button. Print the result of the product
+Code	package Practical6_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class Que3_46 {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));
+        driver.manage().window().maximize();
+
+        // Open eBay homepage
+        driver.get("https://www.ebay.com/");
+        Thread.sleep(3000);
+
+        //Enter product name 
+        WebElement searchBox = wait.until(
+                ExpectedConditions.presenceOfElementLocated(By.id("gh-ac")));
+        searchBox.sendKeys("Apple Watches");
+        System.out.println("Entered product: Apple Watches");
+        Thread.sleep(1000);
+
+        // Select category from dropdown 
+        Select categoryDropdown = new Select(driver.findElement(By.id("gh-cat")));
+        categoryDropdown.selectByVisibleText("Consumer Electronics");
+        System.out.println("Selected category: Consumer Electronics");
+        Thread.sleep(1000);
+
+        // Click Search button 
+        WebElement searchBtn = driver.findElement(By.className("gh-search-button__label"));
+        searchBtn.click();
+        System.out.println("Clicked search button.");
+        Thread.sleep(4000);
+
+        // Print result heading or count 
+        WebElement resultText = wait.until(ExpectedConditions.presenceOfElementLocated(By.className("srp-controls__count-heading")));
+        System.out.println("Search Result: " + resultText.getText());
+
+	}
+
+}
+

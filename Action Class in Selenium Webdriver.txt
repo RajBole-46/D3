@@ -1,0 +1,276 @@
+Action Class in Selenium Webdriver
+
+Implementation
+1.	Write a selenium script to move tile3 to the position of tile2 on Sortable.html
+Code :
+package Practical8_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class MoveTile_46 {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		
+		// Open Sortable.html
+        driver.get("file:///C:/Users/rajbo/Downloads/Sample/Sample/Sortable.html");
+
+        Thread.sleep(2000);
+
+        // Locate Tile 3 and Tile 2
+        WebElement tile2_source = driver.findElement(By.name("two"));
+        WebElement tile3_target = driver.findElement(By.name("three"));
+
+        // Create Actions object
+        Actions action = new Actions(driver);
+
+        // move Tile 3 to Tile 2
+        action.clickAndHold(tile2_source).moveToElement(tile3_target).release().perform();
+
+        System.out.println("Tile 3 Moved Successfully To Tile 2 Position...!");
+
+
+	}
+
+}
+
+
+
+Output :
+ 
+ 
+ 
+
+
+2.	Write a selenium script to select tile 1, tile 5, tile 11 on Selectable.html
+Code :
+package Practical8_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class SelectDemo_46 {
+
+	public static void main(String[] args) {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		//Open Webpage selectable.html
+		driver.get("file:///C:/Users/rajbo/Downloads/Sample/Sample/Selectable.html");
+				
+		//Locate Elements
+		WebElement one=driver.findElement(By.name("one"));
+		WebElement five=driver.findElement(By.name("five"));
+		WebElement eleven=driver.findElement(By.name("eleven"));
+				
+		//Create Object of Actions Class
+		Actions builder=new Actions(driver);
+				
+		//Create Action Sequence
+		builder.keyDown(Keys.CONTROL).click(one).click(five).click(eleven).keyUp(Keys.CONTROL).build().perform();
+
+
+	}
+
+}
+
+Output :
+ 
+ 
+
+3.	Write a selenium script to select tile 3 using moveByOffset() method and select tile 11 using click on web Element method click() on Selectable.html
+Code :
+package Practical8_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Action;
+import org.openqa.selenium.interactions.Actions;
+
+public class MoveByOfset_46 {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		
+		//Open Webpage selectable.html
+		driver.get("file:///C:/Users/rajbo/Downloads/Sample/Sample/Selectable.html");
+				
+		WebElement three=driver.findElement(By.name("three"));		
+		//Print Location Of Element
+		System.out.println("X Coordinate: "+three.getLocation().getX()+"\nY Coordinate: "+three.getLocation().getY());			
+		//Create Instance of Actions class
+		Actions builder=new Actions(driver);			
+		//Create Action Sequence
+		builder.moveByOffset(three.getLocation().getX()+1, three.getLocation().getY()+1).click();		
+		//Generate Composite Action or build action sequence
+		Action compositeAction= builder.build();		
+		//Execute the action
+		compositeAction.perform();
+		System.out.println("tile 3 Selected...");
+		Thread.sleep(5000);
+		WebElement eleven=driver.findElement(By.name("eleven"));	
+		//create and build action sequence
+		builder.click(eleven).build().perform();
+		System.out.println("tile 11 Selected...");
+	}
+
+}
+
+Output :
+ 
+ 
+ 
+
+4.	Write a selenium script to double click and right click the elements on http://demo.guru99.com/test/simple_context_menu.html
+Code :
+package Practical8_46;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class Double_RightClick_46 {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		// Open page and maximize
+        driver.get("http://demo.guru99.com/test/simple_context_menu.html");
+        Thread.sleep(2000);
+        
+        Actions action = new Actions(driver);
+        
+        //Right Click on "right click me" button
+        WebElement rightClickBtn = driver.findElement(By.xpath("//span[text()='right click me']"));
+        action.contextClick(rightClickBtn).perform();
+        
+        System.out.println("Right click performed...");
+        Thread.sleep(2000);
+        
+        // Click on "Edit" option from context menu
+        WebElement editOption = driver.findElement(By.xpath("//span[text()='Edit']"));
+        editOption.click();
+        Thread.sleep(1000);
+        
+        // Handle alert
+        Alert alert = driver.switchTo().alert();
+        System.out.println("Alert text: " + alert.getText());
+        alert.accept();
+        
+        Thread.sleep(1000);
+        
+        //Double Click on "Double-Click Me To See Alert" button
+        WebElement doubleClickBtn = driver.findElement(By.xpath("//button[text()='Double-Click Me To See Alert']"));
+        action.doubleClick(doubleClickBtn).perform();
+        
+        System.out.println("Double click performed...");
+        Thread.sleep(1000);
+        
+        // Handle alert
+        Alert alert2 = driver.switchTo().alert();
+        System.out.println("Alert text: " + alert2.getText());
+        alert2.accept();
+        
+        Thread.sleep(1000);
+	}
+
+}
+
+Output :
+  
+ 
+ 
+
+5.	Write a selenium script to drag the BANK element and drop on the DEBIT SIDE block through dragAndDrop method on the following webpage http://demo.guru99.com/test/drag_drop.html. Use xpath to locate required elements.
+Code :
+package Practical8_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class DragAndDropBank_46 {
+
+	public static void main(String[] args) {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+
+		//Open Webpage DragAndDrop.html
+		driver.get("http://demo.guru99.com/test/drag_drop.html");
+				
+		//Locate the Element
+		WebElement bank=driver.findElement(By.xpath("/html/body/section/div/div/main/div/div/div/div/div/div/div[1]/div/ul/li[5]/a"));
+		WebElement debitSide=driver.findElement(By.xpath("/html/body/section/div/div/main/div/div/div/div/div/div/table/tbody/tr/td[1]/table/tbody/tr/td[1]/div/div/ol/li"));		
+				
+		//Create Object of Action Class
+		Actions builder=new Actions(driver);
+				
+		//Build Action Sequence
+		builder.dragAndDrop(bank, debitSide).build().perform();
+		System.out.println("Bank Element Draged and Drop Successfully at Debit Section...");
+
+	}
+
+}
+
+Output :
+ 
+ 
+
+ 
+6.	Write a selenium script to implement drag and drop action on https://demoqa.com/droppable/
+
+Code :
+package Practical8_46;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class DragAndDrop_46 {
+
+	public static void main(String[] args) {
+		System.out.println("Roll No: 46\nName: Raj Bole");
+		System.setProperty("webdriver.gecko.driver", "D:\\Selenium_setup\\geckodriver.exe");
+		WebDriver driver = new FirefoxDriver();
+		
+		//Open Webpage DragAndDrop.html
+		driver.get("https://demoqa.com/droppable/");
+				
+		//Locate the Element
+		WebElement dragme=driver.findElement(By.id("draggable"));
+		WebElement dropHere=driver.findElement(By.id("droppable"));
+					
+		//Create Object of Action Class
+		Actions builder=new Actions(driver);
+			
+		//Build Action Sequence
+		builder.dragAndDrop(dragme, dropHere).build().perform();
+		System.out.println("Element Draged and Drop Successfully...");
+
+	}
+
+}

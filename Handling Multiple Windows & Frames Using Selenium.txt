@@ -1,0 +1,152 @@
+ Handling Multiple Windows & Frames Using Selenium  
+
+
+Exercise 
+1. Open “flight_reservation.html” and write a script to handle iframes and print heading of 
+page in each frame.  
+Code package Practical4_46; 
+ 
+import org.openqa.selenium.By; 
+ 
+import org.openqa.selenium.WebDriver; 
+ 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.chrome.ChromeDriver; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class iframes_46 { 
+ 
+ public static void main(String[] args) { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+   
+  //WebDriver driver=new ChromeDriver(); 
+  //Navigate to the web page on browers 
+ 
+ driver.get("file:///C:/Users/rajbo/Downloads/Flight_Reservation/flight_reservation
+.html"); 
+ 
+  //Switch to frame 
+  driver.switchTo().frame("IF1"); 
+ 
+  WebElement heading_1 = driver.findElement(By.id("heading1")); 
+ 
+  System.out.println("Heading inside Iframe 1 Is : "+heading_1.getText()); 
+ 
+  driver.switchTo().defaultContent(); 
+ 
+  driver.switchTo().frame(1); 
+     
+  WebElement heading_2=driver.findElement(By.id("heading2")); 
+     
+  System.out.println("Heading inside Iframe 2 is : "+heading_2.getText()); 
+     
+  driver.switchTo().frame("IF2_1"); 
+     
+  WebElement heading_3=driver.findElement(By.id("heading3")); 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  4 
+ 
+     
+  System.out.println("Heading inside Iframe2_1 is : "+heading_3.getText());  
+ 
+ } 
+ 
+} 
+ 
+Outpu
+t 
+ 
+ 
+ 
+2. Open https://demoqa.com/browser-windows and write a script to handle multiple windows 
+that opens after clicking button “New Window” and print the heading on that new window. 
+Code package Practical4_46; 
+ 
+import java.time.Duration;  
+import java.util.Set;  
+  
+import org.openqa.selenium.By;  
+import org.openqa.selenium.WebDriver;  
+import org.openqa.selenium.WebElement;  
+import org.openqa.selenium.firefox.FirefoxDriver; 
+import org.openqa.selenium.support.ui.ExpectedConditions;  
+import org.openqa.selenium.support.ui.WebDriverWait;  
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  5 
+ 
+public class handle_multiple_windows_46 { 
+ 
+ public static void main(String[] args) { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+   
+  try { 
+            //Open the website 
+            driver.get("https://demoqa.com/browser-windows"); 
+            driver.manage().window().maximize(); 
+            System.out.println("Opened DemoQA Browser On Windows Page"); 
+ 
+            //Wait for "New Window" button to be visible 
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10)); 
+            WebElement newWindowButton = 
+wait.until(ExpectedConditions.elementToBeClickable(By.id("windowButton"))); 
+            System.out.println("'New Window' Button Found"); 
+ 
+            //Get parent window handle 
+            String parentWindow = driver.getWindowHandle(); 
+ 
+            //Click on "New Window" button 
+            newWindowButton.click(); 
+            System.out.println("Clicked On 'New Window' Button"); 
+ 
+            //Get all window handles 
+            Set<String> allWindows = driver.getWindowHandles(); 
+ 
+            //Switch to new window 
+            for (String window : allWindows) { 
+                if (!window.equals(parentWindow)) { 
+                    driver.switchTo().window(window); 
+                    System.out.println("Switched To New Window"); 
+ 
+                    //Get heading text 
+                    WebElement heading = wait.until( 
+                            ExpectedConditions.visibilityOfElementLocated(By.id("sampleHeading")) 
+                    ); 
+                    System.out.println("Heading On New Window: " + heading.getText()); 
+ 
+                    driver.close(); 
+                    System.out.println("Closed New Window"); 
+                } 
+            } 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  6 
+ 
+            //Switch back to parent window 
+            driver.switchTo().window(parentWindow); 
+            System.out.println("Switched Back To Parent Window"); 
+ 
+          } catch (Exception e) { 
+           e.printStackTrace(); 
+          } finally { 
+            //Close parent window 
+            driver.quit(); 
+            System.out.println("Browser Closed Successfully"); 
+        } 
+ 
+ 
+ } 
+ 
+}

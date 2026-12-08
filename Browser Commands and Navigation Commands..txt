@@ -1,0 +1,121 @@
+Implement Browser Commands and Navigation Commands. 
+Exercises 
+1. Write a selenium script to navigate to https://demo.guru99.com/test/newtours/ website 
+and perform following actions-  
+1. Open NewTours 
+2. Print the title and URL of current webpage opened in browser 
+3. Click on Flights link and Navigate Flight Finder page using to() method.  
+4. Print the title and URL of current webpage opened in browser.  
+5. Navigate back to NewTours home page (Use 'Back' command). 
+6. Print the title and URL of current webpage opened in browser.  
+7. Navigate forward to Flight Finder page (This time use 'Forward' command).  
+8. Refresh the Flight Finder page.  
+9. Close the browser. 
+Code package Prractical3_46; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+public class question1_46 { 
+ public static void main(String[] args) throws InterruptedException  { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+  // 1. Open NewTours website 
+  driver.get("https://demo.guru99.com/test/newtours/"); 
+        // 2. Print title and URL 
+        System.out.println("Home Page Title : " + driver.getTitle()); 
+        System.out.println("Home Page URL : " + driver.getCurrentUrl()); 
+        // 3. Click Flights link and navigate using to() 
+        driver.findElement(org.openqa.selenium.By.linkText("Flights")).click(); 
+        driver.navigate().to("https://demo.guru99.com/test/newtours/reservation.php"); 
+        // 4. Print title and URL 
+        System.out.println("Flight Page Title : " + driver.getTitle()); 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  6 
+ 
+        System.out.println("Flight Page URL : " + driver.getCurrentUrl()); 
+        // 5. Navigate back to home page 
+        driver.navigate().back(); 
+        // 6. Print title and URL 
+        System.out.println("Back Page Title: " + driver.getTitle()); 
+        System.out.println("Back Page URL: " + driver.getCurrentUrl()); 
+        // 7. Navigate forward to Flight Finder page 
+        driver.navigate().forward(); 
+        System.out.println("Navigate forward to Flight Finder page"); 
+        // 8. Refresh Flight Finder page 
+        driver.navigate().refresh(); 
+        System.out.println("Flight Finder page Refreshed..."); 
+        // Close browser 
+        driver.quit(); 
+        System.out.println("Browser Closed..."); 
+ } 
+} 
+Output 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  7 
+ 
+ 
+ 
+2. Automate the following test scenarios: 
+a) Invoke firefox Browser 
+b) Open any website 
+c) Get Page Title 
+d) Print Page Title  
+e) Get current URL and verify whether it is the desired page or not 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  8 
+ 
+f) Get and print page Source 
+g) Close the Browser 
+ 
+Code package Prractical3_46; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+public class question2_46 { 
+ public static void main(String[] args) throws InterruptedException { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+  // 1. Open URL 
+  driver.get("https://demo.guru99.com/test/newtours/"); 
+  //Get Page Title name  
+        String title = driver.getTitle(); 
+      
+        //Print Page Title Name 
+        System.out.println("Page Title Name: " + title); 
+        //Get page URL and verify whether it is the desired page or not 
+        String actualURL = driver.getCurrentUrl(); 
+        String expectedURL = "https://www.google.co.in/"; 
+ 
+        if (actualURL.equals(expectedURL)) { 
+            System.out.println("URL verification Successful → " + actualURL); 
+        } else { 
+            System.out.println("URL verification Failed. Actual URL: " + actualURL); 
+        } 
+        //Get page Source 
+        String pageSource = driver.getPageSource(); 
+        
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  9 
+ 
+        Thread.sleep(3000); 
+ 
+        //Print page source 
+        System.out.println("Page Source  : " + pageSource); 
+ 
+        //Close the Browser 
+        driver.close(); 
+        System.out.println("Browser Closed"); 
+ } 
+ 
+} 

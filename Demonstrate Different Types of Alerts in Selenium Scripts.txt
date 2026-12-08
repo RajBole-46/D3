@@ -1,0 +1,321 @@
+Demonstrate Different Types of Alerts in Selenium Scripts
+
+Exercises 
+1. Write a selenium script to handle alert on http://only-testing
+blog.blogspot.com/2013/09/test.html 
+Code package Practical5_46; 
+ 
+import org.openqa.selenium.Alert; 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class Question1_46 { 
+ 
+ public static void main(String[] args) { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+  try { 
+  driver.get("http://only-testing-blog.blogspot.com/2013/09/test.html"); 
+  driver.manage().window().maximize(); 
+ 
+        //Click on 'Show Me Alert' button 
+        Thread.sleep(3000); 
+        WebElement alertButton = driver.findElement(By.xpath("//input[@value='Show Me 
+Alert']")); 
+        alertButton.click(); 
+ 
+        //Switch to alert 
+        Alert alert = driver.switchTo().alert(); 
+ 
+        //Get alert text 
+        Thread.sleep(3000); 
+        String alertText = alert.getText(); 
+        System.out.println("Alert Text: " + alertText); 
+ 
+        //Accept the alert (click on OK button) 
+        alert.accept(); 
+        Thread.sleep(3000); 
+        System.out.println("Alert Accepted Successfully....!"); 
+      } catch (Exception e) { 
+       e.printStackTrace(); 
+      }  
+ } 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  4 
+ 
+} 
+Output 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  5 
+ 
+2. Write a selenium script to handle alerts on https://demoqa.com/alerts 
+Code package Practical5_46; 
+ 
+import org.openqa.selenium.Alert; 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+import org.openqa.selenium.JavascriptExecutor; 
+import org.openqa.selenium.support.ui.ExpectedConditions; 
+import org.openqa.selenium.support.ui.WebDriverWait; 
+import java.time.Duration; 
+ 
+public class Que2_46 { 
+ 
+ public static void main(String[] args) { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+  try { 
+  driver.get("https://demoqa.com/alerts"); 
+   
+  driver.manage().window().maximize(); 
+ 
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10)); 
+ 
+        //Simple Alert 
+        Thread.sleep(2000); 
+        WebElement simpleAlertBtn = driver.findElement(By.id("alertButton")); 
+        simpleAlertBtn.click(); 
+ 
+        Alert simpleAlert = driver.switchTo().alert(); 
+        Thread.sleep(2000); 
+        System.out.println("Simple Alert Text: " + simpleAlert.getText()); 
+        simpleAlert.accept(); 
+ 
+        //Timed Alert 
+        Thread.sleep(2000); 
+        WebElement timerAlertBtn = driver.findElement(By.id("timerAlertButton")); 
+        timerAlertBtn.click(); 
+        Thread.sleep(6000); 
+ 
+        Alert timedAlert = driver.switchTo().alert(); 
+        System.out.println("Timed Alert Text: " + timedAlert.getText()); 
+        timedAlert.accept(); 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  6 
+ 
+ 
+        Thread.sleep(2000); 
+        WebElement confirmAlertBtn = driver.findElement(By.id("confirmButton")); 
+ 
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", 
+confirmAlertBtn); 
+        wait.until(ExpectedConditions.elementToBeClickable(confirmAlertBtn)); 
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", confirmAlertBtn); 
+ 
+        Alert confirmAlert = driver.switchTo().alert(); 
+        Thread.sleep(2000); 
+        System.out.println("Confirmation Alert Text: " + confirmAlert.getText()); 
+        confirmAlert.dismiss(); 
+       
+        Thread.sleep(2000); 
+        WebElement promptAlertBtn = driver.findElement(By.id("promtButton")); 
+ 
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", 
+promptAlertBtn); 
+        wait.until(ExpectedConditions.elementToBeClickable(promptAlertBtn)); 
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", promptAlertBtn); 
+ 
+        Alert promptAlert = driver.switchTo().alert(); 
+        Thread.sleep(2000); 
+        System.out.println("Prompt Alert Text : " + promptAlert.getText()); 
+        promptAlert.sendKeys("Raj Bole"); 
+        promptAlert.accept(); 
+ 
+        System.out.println("All Alerts Handled Successfully"); 
+ 
+  } catch (Exception e) { 
+   e.printStackTrace(); 
+  }  
+ 
+ } 
+ 
+} 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  7 
+ 
+Output 
+ 
+ 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  8 
+ 
+ 
+ 
+ 
+3. Write a selenium script to handle alert on 
+http://demo.guru99.com/test/simple_context_menu.html 
+Code package Practical5_46; 
+ 
+import org.openqa.selenium.Alert; 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+import org.openqa.selenium.interactions.Actions; 
+ 
+public class Que3_46 { 
+ 
+ public static void main(String[] args) throws InterruptedException { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+   
+  //open the website 
+  driver.get("http://demo.guru99.com/test/simple_context_menu.html"); 
+   
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  9 
+ 
+  //Handle Right Click Alert 
+  WebElement rightClickBtn = 
+driver.findElement(By.xpath("//span[text()='right click me']")); 
+     
+  //perform right click 
+  Actions actions = new Actions(driver); 
+  actions.contextClick(rightClickBtn).perform(); 
+  Thread.sleep(2000); 
+     
+  //click on 'Quit' option 
+  WebElement quitOption = 
+driver.findElement(By.xpath("//span[text()='Quit']")); 
+  quitOption.click(); 
+  Thread.sleep(3000); 
+     
+  //switch to alert 
+  Alert rightClickAlert = driver.switchTo().alert(); 
+  System.out.println("Right Click Alert Message: " + rightClickAlert.getText()); 
+  Thread.sleep(3000); 
+  rightClickAlert.accept(); 
+     
+  //Handle Double Click Alert  
+  WebElement doubleClickBtn = 
+driver.findElement(By.xpath("//button[text()='Double-Click Me To See Alert']")); 
+     
+  //perform double click 
+  actions.doubleClick(doubleClickBtn).perform(); 
+  Thread.sleep(3000); 
+     
+  //switch to alert 
+  Alert doubleClickAlert = driver.switchTo().alert(); 
+  System.out.println("Double Click Alert Message: " + 
+doubleClickAlert.getText()); 
+  Thread.sleep(3000); 
+  doubleClickAlert.accept(); 
+ } 
+ 
+} 
+ 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  10 
+ 
+Output 
+ 
+ 
+ 
+ 
+ 
+4. Open “train_reservation.html” page and handle the alerts on that page. 
+Code package Practical5_46; 
+ 
+import org.openqa.selenium.Alert; 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  11 
+ 
+import org.openqa.selenium.firefox.FirefoxDriver; 
+ 
+public class Que4_46 { 
+ 
+ public static void main(String[] args) throws InterruptedException { 
+  System.out.println("Roll No: 46\nName: Raj Bole"); 
+  System.setProperty("webdriver.gecko.driver", 
+"D:\\Selenium_setup\\geckodriver.exe"); 
+  WebDriver driver = new FirefoxDriver(); 
+   
+  //Navigate or open google in browser 
+ 
+ driver.get("file:///C:/Users/rajbo/Downloads/Flight_Reservation/train_reservation.
+html"); 
+   
+  //handle simple alert 
+  WebElement train_link = driver.findElement(By.linkText("Trains")); 
+  train_link.click(); 
+   
+  Alert simple_alert = driver.switchTo().alert(); //switch webdriver focus from 
+main window to alert window 
+  Thread.sleep(3000); 
+  System.out.println("The alert message is "+simple_alert.getText()); 
+  simple_alert.accept(); 
+  Thread.sleep(5000); 
+   
+  //handling prompt alert 
+  //locate confirm detail button 
+  WebElement confirm_btn = 
+driver.findElement(By.cssSelector("input[value='Confirm Details']")); 
+  confirm_btn.click(); 
+   
+  //Create a instance of alert class and switch to Prompt alert window 
+  Alert prompt_alert = driver.switchTo().alert(); 
+   
+  //enter data in textbox prompt alert window 
+  prompt_alert.sendKeys("46"); 
+  Thread.sleep(3000); 
+   
+  prompt_alert.accept(); 
+   
+  Thread.sleep(3000); 
+  //locate book ticket button 
+  WebElement book_ticket = 
+driver.findElement(By.cssSelector("input[value='Book Tickets']")); 
+  book_ticket.click(); 
+   
+MCALE331 - Software Testing and Quality Assurance Lab SYMCA – Sem - III 
+ 
+ 
+Department of MCA, FAMT, Ratnagiri  12 
+ 
+  Alert cancel_btn = driver.switchTo().alert(); 
+  Thread.sleep(3000); 
+  System.out.println("The alert message is "+cancel_btn.getText()); 
+  cancel_btn.dismiss(); 
+ 
+ 
+ } 
+ 
+} 

@@ -1,0 +1,323 @@
+Installation of TestNG , running testNg and TestNg annotations
+
+Exercises
+1.	Create two packages in TestNg project, each package containing two classes. Each class will contain two test methods. Create and execute a TestNG test suite(testng.xml) to include first test method from each class.
+Code	ClassA1_46.java
+package PkgA1_46;
+
+import org.testng.annotations.Test;
+
+public class ClassA1_46 {
+	
+	@Test
+    public void testA1_Method1() {
+		System.out.println("Roll No : 46\nName : Raj Bole");
+        System.out.println("Executing testA1_Method1 from ClassA1");
+    }
+
+    @Test
+    public void testA1_Method2() {
+        System.out.println("Executing testA1_Method2 from ClassA1");
+    }
+
+}
+
+ClassA2_46.java
+package PkgA1_46;
+
+import org.testng.annotations.Test;
+
+public class ClassA2_46 {
+	@Test
+    public void testA2_Method1() {
+        System.out.println("Executing testA2_Method1 from ClassA2");
+    }
+
+    @Test
+    public void testA2_Method2() {
+        System.out.println("Executing testA2_Method2 from ClassA2");
+    }
+}
+
+
+
+ClassB1_46.java
+package PkgB2_46;
+
+import org.testng.annotations.Test;
+
+public class ClassB1_46 {
+	@Test
+    public void testB1_Method1() {
+        System.out.println("Executing testB1_Method1 from ClassB1");
+    }
+
+    @Test
+    public void testB1_Method2() {
+        System.out.println("Executing testB1_Method2 from ClassB1");
+    }
+}
+
+ClassB2_46.java
+package PkgB2_46;
+
+import org.testng.annotations.Test;
+
+public class ClassB2_46 {
+    @Test
+    public void testB2_Method1() {
+        System.out.println("Executing testB2_Method1 from ClassB2");
+    }
+
+    @Test
+    public void testB2_Method2() {
+        System.out.println("Executing testB2_Method2 from ClassB2");
+    }
+}
+
+Testng_46.xml
+<suite name = "Annotation Suite" verbose = "1">
+    <test name = "First Test Case">
+        <classes>s
+            <class name = "PkgA1_46.ClassA1_46">
+                <method>
+                    <include name = "testA1_Method1"></include>
+                </method>
+            </class>
+        </classes>
+    </test>
+    <test name = "Second Test Case">
+        <classes>
+            <class name = "PkgA1_46.ClassA2_46">
+                <method>
+                    <include name = "testA2_Method1"></include>
+                </method>
+            </class>
+        </classes>
+    </test>
+
+    <test name = "Third Test Case">
+        <classes>
+            <class name = "PkgB2_46.ClassB1_46">
+                <method>
+                    <include name = "testB1_Method1"></include>
+                </method>
+            </class>
+        </classes>
+    </test>
+
+    <test name = "Fourth Test Case">
+        <classes>
+            <class name = "PkgB2_46.ClassB2_46">
+                <method>
+                    <include name = "testB2_Method1"></include>
+                </method>
+            </class>
+        </classes>
+    </test>
+</suite>
+Output	  
+
+2.	Create a test class with all kinds of Before and After annotations and execute it using a testng.xml.
+Code	Annotation_demo_46.java
+package Annotation_Pkg_46;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+
+public class Annotation_demo_46 {
+
+		 @BeforeSuite
+		 public void beforeSuite() {
+			 System.out.println("Roll No : 46\nName : Raj Bole.");
+			 System.out.println("this is beforeSuite method");
+		 }
+		 @AfterSuite
+		 public void AfterSuite() {
+			 System.out.println("this is AfterSuite method");
+		 }
+		 @BeforeTest
+		 public void BeforeTest() {
+			 System.out.println("this is BeforeTest method");
+		 }
+		 @AfterTest
+		 public void AfterTest() {
+			 System.out.println("this is AfterTest method");
+		 }
+		 @BeforeClass
+		 public void BeforeClass() {
+			 System.out.println("this is BeforeClass method");
+		 }
+		 @AfterClass
+		 public void AfterClass() {
+			 System.out.println("this is AfterClass method");
+		 }
+		 @BeforeMethod
+		 public void BeforeMethod() {
+			 System.out.println("this is BeforeMethod method");
+		 }
+		 @AfterMethod
+		 public void AfterMethod() {
+			 System.out.println("this is AfterMethod method");
+		 }
+		 @Test
+		 public void testMethod() {
+			 System.out.println("this is testMethod method");
+		 }
+		 @Test
+		 public void testMethod2() {
+			 System.out.println("this is testMethod2 method");
+		 }
+		 @Test
+		 public void testMethod3() {
+			 System.out.println("this is testMethod3 method");
+		 }
+
+}
+
+
+TestNGAnnotation_46.xml
+<suite name = "Annotation Suite" verbose = "1">
+
+	<test name = "First Test Case">
+		<classes>
+			<class name = "Annotation_Pkg_46.Annotation_demo_46">
+				<method>
+					<include name = "testMethod">
+					</include>
+				</method>
+			</class>
+		</classes>
+ 	</test>
+
+	<test name = "Second Test Case">
+		<classes>
+			<class name = "Annotation_Pkg_46.Annotation_demo_46">
+				<method>
+					<include name = "testMethod2">
+					</include>
+			 	</method>
+			</class>
+		</classes>
+	</test>
+</suite>
+
+
+Output	 
+
+
+
+
+
+
+
+3.	Create TestNG class containing three test methods using test annotation out of which any two methods are enabled and remaining method is disabled. Use appropriate attributes of test annotation.
+Code	EnabledDisabledDemo_46.java
+package Demo_Pkg_46;
+
+import org.testng.annotations.Test;
+
+public class EnabledDisabledDemo_46 {
+	@Test(enabled = true)
+    public void testLogin() {
+		System.out.println("Roll No : 46\nName : Raj Bole.");
+        System.out.println("Executing testLogin method - Enabled");
+    }
+
+    @Test(enabled = true)
+    public void testSearch() {
+        System.out.println("Executing testSearch method - Enabled");
+    }
+
+    @Test(enabled = false)
+    public void testLogout() {
+        System.out.println("Executing testLogout method - Disabled (won’t run)");
+    }
+
+}
+
+EnabledDisabledTestng_46.xml
+<suite name="Enable Disabled Suite" verbose="1">
+
+    <test name="First Test Case">
+        <classes>
+            <class name="Demo_Pkg_46.EnabledDisabledDemo_46">
+                <methods>
+                    <include name="testLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Second Test Case">
+        <classes>
+            <class name="Demo_Pkg_46.EnabledDisabledDemo_46">
+                <methods>
+                    <include name="testSearch"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Third Test Case">
+        <classes>
+            <class name="Demo_Pkg_46.EnabledDisabledDemo_46">
+                <methods>
+                    <include name="testLogout"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+
+Output	  
+
+4.	Write a TestNg script and configure xml file to prioritize test methods.
+Code	PriorityDemo_46.java
+package Demo_Pkg_46;
+
+import org.testng.annotations.Test;
+
+public class PriorityDemo_46 {
+	@Test(priority = 1)
+    public void loginTest() {
+		
+        System.out.println("Executing loginTest - Priority 1");
+    }
+
+    @Test(priority = 2)
+    public void searchTest() {
+        System.out.println("Executing searchTest - Priority 2");
+    }
+
+    @Test(priority = 3)
+    public void logoutTest() {
+        System.out.println("Executing logoutTest - Priority 3");
+    }
+
+    @Test(priority = 0)
+    public void openBrowserTest() {
+     	System.out.println("Roll No : 46\nName : Raj Bole.");
+        System.out.println("Executing openBrowserTest - Priority 0");
+    }
+
+}
+
+PriorityTestng_46.xml
+<suite name="Priority Suite" verbose="1">
+    <test name="Priority Test Case">
+        <classes>
+            <class name="Demo_Pkg_46.PriorityDemo_46"/>
+        </classes>
+    </test>
+</suite>
+
